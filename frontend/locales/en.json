@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "myOrders": "My Orders",
+    "admin": "Admin",
+    "logout": "Logout",
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "home": {
+    "heroTitle": "Fresh food,",
+    "heroTitleHighlight": "made with love",
+    "heroSubtitle": "Pick your favorites, reserve in seconds, and pay online.",
+    "menuTitle": "Today's Menu",
+    "menuError": "Could not load menu",
+    "menuEmpty": "No foods available right now.",
+    "loginPrompt": "Sign in",
+    "loginPromptSuffix": "to place an order.",
+    "cartTitle": "Your Cart",
+    "cartEmpty": "Your cart is empty.",
+    "cartEmptyHint": "Add something delicious!",
+    "cartTotal": "Total",
+    "cartReserve": "Reserve & Pay",
+    "cartProcessing": "Processing..."
+  },
+  "foodCard": {
+    "addToCart": "+ Add to cart",
+    "signInToOrder": "Sign in to order"
+  },
+  "login": {
+    "panelTitle": "Welcome back to Armando Comidas",
+    "panelSubtitle": "Sign in to reserve your favorite meals and track your orders in real time.",
+    "title": "Sign in",
+    "subtitle": "Enter your credentials to continue",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "register": "Get started"
+  },
+  "register": {
+    "panelTitle": "Join Armando Comidas",
+    "feature1": "Browse daily fresh menus",
+    "feature2": "Reserve with one click",
+    "feature3": "Pay securely online",
+    "title": "Create account",
+    "subtitle": "It's free and takes 30 seconds",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Min 6 characters",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "orders": {
+    "title": "My Orders",
+    "subtitle": "Track and manage your reservations",
+    "empty": "You have no orders yet.",
+    "browseMenu": "Browse the menu →",
+    "orderHash": "Order #",
+    "expires": "Expires",
+    "payNow": "Pay now",
+    "cancel": "Cancel",
+    "status": {
+      "RESERVED": "Reserved",
+      "PAID": "Paid",
+      "CONFIRMED": "Confirmed",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired"
+    }
+  },
+  "admin": {
+    "nav": {
+      "foods": "Foods",
+      "ingredients": "Ingredients",
+      "orders": "Orders",
+      "panel": "Admin Panel"
+    },
+    "foods": {
+      "title": "Foods",
+      "new": "+ New Food",
+      "colName": "Name",
+      "colPrice": "Price",
+      "colActive": "Active",
+      "colIngredients": "Ingredients",
+      "active": "Active",
+      "inactive": "Inactive",
+      "btnIngredients": "Ingredients",
+      "btnEdit": "Edit",
+      "btnDelete": "Deactivate",
+      "modalNewTitle": "New Food",
+      "modalEditTitle": "Edit Food",
+      "ingredientsModalTitle": "Ingredients —",
+      "ingredientsModalHint": "Set quantity required per unit. Leave empty to remove.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "uploadImage": "Click to upload image",
+      "changeImage": "Change image",
+      "uploading": "Uploading...",
+      "removeImage": "Remove image",
+      "namePlaceholder": "Name",
+      "descPlaceholder": "Description",
+      "pricePlaceholder": "Price",
+      "activeLabel": "Active"
+    },
+    "ingredients": {
+      "title": "Ingredients",
+      "new": "+ New Ingredient",
+      "colName": "Name",
+      "colStock": "Stock",
+      "btnEdit": "Edit",
+      "btnDelete": "Delete",
+      "modalNewTitle": "New Ingredient",
+      "modalEditTitle": "Edit Ingredient",
+      "save": "Save",
+      "cancel": "Cancel",
+      "namePlaceholder": "Name",
+      "stockPlaceholder": "Stock"
+    },
+    "orders": {
+      "title": "All Orders",
+      "colId": "ID",
+      "colStatus": "Status",
+      "colItems": "Items",
+      "colExpires": "Expires",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    }
+  }
+}

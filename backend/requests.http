@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:8080
+
+### List available platos
+GET {{baseUrl}}/api/platos
+
+### Get plato by ID
+GET {{baseUrl}}/api/platos/1
+
+### Create a plato
+POST {{baseUrl}}/api/platos
+Content-Type: application/json
+
+{
+  "nombre": "Milanesa napolitana",
+  "descripcion": "Con jamón, mozzarella y salsa",
+  "precio": 1500.00
+}
+
+### Delete a plato
+DELETE {{baseUrl}}/api/platos/1

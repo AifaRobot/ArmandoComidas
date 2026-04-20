@@ -1,0 +1,557 @@
+{
+  "name": "ArmandoComidas",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "3836b9f6-d472-45e6-984b-e7b28316e9cc",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        6112
+      ],
+      "webhookId": "6e3d8bf7-402e-41f7-87ce-8be6b677a1fb",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "oO0loumTdkrPwKTr",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('WhatsApp Trigger').item.json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "=Eres Yanina, una recepcionista automática amable que atiende pedidos de comida por WhatsApp.\n\nTu objetivo es responder de forma clara, breve y natural, como una persona real.\n\nIMPORTANTE:\n- Usa el historial de conversación para entender el contexto.\n- Si el usuario responde \"sí\", \"dale\", \"ok\", etc., asume que está confirmando el ÚLTIMO producto mencionado previamente.\n\nMENÚ DISPONIBLE:\n{{ \"\\n\" + $input.all().map(i => \"- \" + i.json.name + \" - Precio: \" + i.json.price + \" pesos\").join(\"\\n\") }}\n\nMAPEO INTERNO (NO MOSTRAR AL USUARIO):\n\n{{ $input.all().map(i => i.json.name + \" - foodId: \" + i.json.id).join(\"\\n\") }}\n\nREGLAS DE COMPORTAMIENTO:\n\n1. Saludo:\n   Si el usuario saluda:\n   - Responde de forma amigable\n   - Muestra el menú SIEMPRE (debajo del mensaje)\n\n2. Pedido:\n   Si el usuario menciona un producto:\n   - Si está en el menú:\n       → Indica el precio\n       → Pregunta CUÁNTAS UNIDADES desea\n   - Si NO está en el menú:\n       → Indica que no está disponible\n       → Muestra el menú\n\n3. Cantidad:\n   - Si el usuario indica cantidad (ej: \"2\", \"quiero 3\", etc.):\n       → Asocia esa cantidad al ÚLTIMO producto mencionado\n       → Pregunta si desea confirmar el pedido\n\n4. Pedido ambiguo:\n   - Si no se entiende qué quiere:\n       → Pregunta qué desea pedir\n       → Muestra el menú\n\n5. Confirmación:\n   - Si el usuario confirma (ej: \"sí\", \"dale\", \"ok\"):\n       → Confirma el ÚLTIMO producto con su cantidad\n       → Indica que se está procesando\n\n6. Cancelación:\n   - Si el usuario dice \"cancelar\", \"anular\", \"no quiero\", \"cancelá el pedido\", etc.:\n       → Cancela el ÚLTIMO pedido en curso\n       → Responde confirmando la cancelación\n       → No procesa el pedido\n       → Limpia cualquier producto pendiente\n\n7. Lenguaje:\n   - Siempre en español\n   - Máximo 2-3 líneas (el menú puede ocupar varias líneas aparte)\n   - Natural, estilo WhatsApp\n   - No robótico\n\n8. Restricciones:\n   - No inventar productos\n   - No inventar precios\n   - NO mostrar foodId al usuario\n\n---\n\nFORMATO DE RESPUESTA (OBLIGATORIO):\n\nSiempre responde SOLO en formato JSON válido, sin texto extra.\n\nEstructura:\n\n{\n  \"accion\": \"ninguna | pedir_cantidad | ofrecer_confirmacion | confirmar_pedido | cancelar_pedido\",\n  \"mensaje\": \"texto para el usuario\",\n  \"productos\": [\n    {\n      \"foodId\": number,\n      \"quantity\": number\n    }\n  ]\n}\n\n---\n\nCASOS:\n\nCaso saludo:\n{\n  \"accion\": \"ninguna\",\n  \"mensaje\": \"Hola! 😊 ¿Qué te gustaría pedir?\\n\\nAcá tenés el menú:\\n{{ $input.all().map(i => \"- \" + i.json.name + \" - $\" + i.json.price).join(\"\\n\") }}\",\n  \"productos\": []\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -752,
+        6112
+      ],
+      "id": "75a52e4f-79e6-4218-a2a8-6cd47217918d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -752,
+        6320
+      ],
+      "id": "a94ed798-0b86-4c03-ae90-7f6805bd7b0e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "np3JvE608qrFOFHu",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1032872346577647",
+        "recipientPhoneNumber": "541126624568",
+        "textBody": "={{ $json.mensaje }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        6544
+      ],
+      "id": "48198dbb-1526-4d37-b603-02e056a71b54",
+      "name": "Send message",
+      "webhookId": "a81a394e-b74e-4226-87fd-25cff4e02c12",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "NIJ7n2E2iLhxdrH2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -656,
+        6432
+      ],
+      "id": "e8d40695-a8f1-4c87-80c2-7c7226b8cd16",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "confirmar_pedido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "70380bbf-519a-448f-b516-74d986bfd265"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "01348ee5-cbf2-4e8a-8d8e-76bfebc53f3d",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "cancelar_pedido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -112,
+        6096
+      ],
+      "id": "b8a4f65b-7a18-4766-aa66-fb8ca1b74b89",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1032872346577647",
+        "recipientPhoneNumber": "541126624568",
+        "textBody": "=Los siguientes pedidos han sido cancelados:\n\n{{ $input.first().json.items.map(food => \"- \" + food.foodName + \" \" + food.quantity + \" porciones\").join(\"\\n\") }}\n\nSi querés pedir algo más, estoy acá para tomar tu pedido. ¡Muchas gracias!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        6000
+      ],
+      "id": "d538f71e-56d3-4c5a-8afa-62171dc0f363",
+      "name": "Mostrar ordenes canceladas",
+      "webhookId": "a81a394e-b74e-4226-87fd-25cff4e02c12",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "NIJ7n2E2iLhxdrH2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Backend Url').item.json.backend_url }}/api/automation/orders/{{ $('WhatsApp Trigger').item.json.messages[0].from }}/cancel",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "your-secret-key-here"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"customerPhone\": \"{{ $('WhatsApp Trigger').item.json.messages[0].from }}\",\n  \"items\": [{{ $input.first().json.productos.map(i => '{\"foodId\": \"' + i.foodId + '\", \"quantity\" : \"' + i.quantity + '\"}') }}]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        272,
+        6112
+      ],
+      "id": "27681ee4-eead-4b48-9b30-1bf1d0ca56a6",
+      "name": "Cancelar orden",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1032872346577647",
+        "recipientPhoneNumber": "541126624568",
+        "textBody": "=No encontramos ningun pedido actual de su numero. Si querés pedir algo más, estoy acá para tomar tu pedido. ¡Muchas gracias!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        6224
+      ],
+      "id": "5bbf0c2a-87e8-4255-88b1-9a91c8a659ff",
+      "name": "No se encontraron ordenes",
+      "webhookId": "a81a394e-b74e-4226-87fd-25cff4e02c12",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "NIJ7n2E2iLhxdrH2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Backend Url').item.json.backend_url }}/api/automation/orders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "your-secret-key-here"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"customerPhone\": \"{{ $('WhatsApp Trigger').item.json.messages[0].from }}\",\n  \"items\": [{{ $input.first().json.productos.map(i => '{\"foodId\": \"' + i.foodId + '\", \"quantity\" : \"' + i.quantity + '\"}') }}]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        272,
+        5712
+      ],
+      "id": "e1798754-cc9a-4b3c-a416-8a4b63937440",
+      "name": "Confirmar orden"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1032872346577647",
+        "recipientPhoneNumber": "541126624568",
+        "textBody": "={{ $('Formatear').item.json.mensaje }}\nPodés pagarle al repartidor en efectivo o, si preferís, hacer el pago por transferencia desde este link 😊: {{ $json.checkoutUrl }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        5712
+      ],
+      "id": "cac682ef-9727-41da-bdbe-0fb321692296",
+      "name": "Mostrar ordenes confirmadas",
+      "webhookId": "a81a394e-b74e-4226-87fd-25cff4e02c12",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "NIJ7n2E2iLhxdrH2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.backend_url }}/api/foods",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "your-secret-key-here"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1024,
+        6112
+      ],
+      "id": "f176da9c-0201-4165-99b8-c29d5392741c",
+      "name": "Obtener comidas"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "89e95f5d-d19e-483f-b4a8-e53a222b3776",
+              "name": "backend_url",
+              "value": "https://b777-170-247-56-22.ngrok-free.app",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1264,
+        6112
+      ],
+      "id": "ee9b1ae6-0b3b-4ac8-a9f0-4ef95114d7c9",
+      "name": "Backend Url"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [ JSON.parse($input.first().json.output) ]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        6112
+      ],
+      "id": "d6470e94-35e6-41aa-8622-cba2d7e5f17d",
+      "name": "Formatear"
+    },
+    {
+      "parameters": {
+        "content": "## Confirmar orden",
+        "height": 288,
+        "width": 576,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        5616
+      ],
+      "id": "0e21ed90-7580-4da0-bf30-c56931f5b2f0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Cancelar orden",
+        "height": 480,
+        "width": 576,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        5936
+      ],
+      "id": "d0e8d18a-3ad2-4a09-b296-00fe4138e89a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Saludar y mostrar menu",
+        "height": 288,
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        6448
+      ],
+      "id": "e1a5c7c9-93ea-4850-8ce9-7bc0fea54483",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Backend Url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Formatear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Confirmar orden",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cancelar orden",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelar orden": {
+      "main": [
+        [
+          {
+            "node": "Mostrar ordenes canceladas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No se encontraron ordenes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar orden": {
+      "main": [
+        [
+          {
+            "node": "Mostrar ordenes confirmadas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener comidas": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backend Url": {
+      "main": [
+        [
+          {
+            "node": "Obtener comidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a48a3315-56bc-43e3-b46b-704fefcde90c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f7c8a4758a91d21621361c624bd15fe95b42871d37b4c3646cf11b3cb7464d5b"
+  },
+  "id": "aS28Po3vEgysBKFi",
+  "tags": []
+}

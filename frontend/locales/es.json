@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "myOrders": "Mis pedidos",
+    "admin": "Admin",
+    "logout": "Cerrar sesión",
+    "signIn": "Iniciar sesión",
+    "getStarted": "Registrarse"
+  },
+  "home": {
+    "heroTitle": "Comida fresca,",
+    "heroTitleHighlight": "hecha con amor",
+    "heroSubtitle": "Elegí tus favoritos, reservá en segundos y pagá online.",
+    "menuTitle": "Menú de hoy",
+    "menuError": "No se pudo cargar el menú",
+    "menuEmpty": "No hay platos disponibles por ahora.",
+    "loginPrompt": "Iniciá sesión",
+    "loginPromptSuffix": "para hacer un pedido.",
+    "cartTitle": "Tu carrito",
+    "cartEmpty": "Tu carrito está vacío.",
+    "cartEmptyHint": "¡Agregá algo rico!",
+    "cartTotal": "Total",
+    "cartReserve": "Reservar y pagar",
+    "cartProcessing": "Procesando..."
+  },
+  "foodCard": {
+    "addToCart": "+ Agregar",
+    "signInToOrder": "Iniciá sesión para pedir"
+  },
+  "login": {
+    "panelTitle": "Bienvenido a Armando Comidas",
+    "panelSubtitle": "Iniciá sesión para reservar tus platos favoritos y seguir tus pedidos en tiempo real.",
+    "title": "Iniciar sesión",
+    "subtitle": "Ingresá tus datos para continuar",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "submitting": "Iniciando sesión...",
+    "noAccount": "¿No tenés cuenta?",
+    "register": "Registrarse"
+  },
+  "register": {
+    "panelTitle": "Unite a Armando Comidas",
+    "feature1": "Explorá el menú diario",
+    "feature2": "Reservá con un clic",
+    "feature3": "Pagá de forma segura",
+    "title": "Crear cuenta",
+    "subtitle": "Es gratis y tarda 30 segundos",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Mínimo 6 caracteres",
+    "submit": "Crear cuenta",
+    "submitting": "Creando cuenta...",
+    "hasAccount": "¿Ya tenés cuenta?",
+    "signIn": "Iniciar sesión"
+  },
+  "orders": {
+    "title": "Mis pedidos",
+    "subtitle": "Seguí y administrá tus reservas",
+    "empty": "Todavía no tenés pedidos.",
+    "browseMenu": "Ver el menú →",
+    "orderHash": "Pedido #",
+    "expires": "Vence",
+    "payNow": "Pagar ahora",
+    "cancel": "Cancelar",
+    "status": {
+      "RESERVED": "Reservado",
+      "PAID": "Pagado",
+      "CONFIRMED": "Confirmado",
+      "CANCELLED": "Cancelado",
+      "EXPIRED": "Vencido"
+    }
+  },
+  "admin": {
+    "nav": {
+      "foods": "Platos",
+      "ingredients": "Ingredientes",
+      "orders": "Pedidos",
+      "panel": "Panel Admin"
+    },
+    "foods": {
+      "title": "Platos",
+      "new": "+ Nuevo plato",
+      "colName": "Nombre",
+      "colPrice": "Precio",
+      "colActive": "Activo",
+      "colIngredients": "Ingredientes",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "btnIngredients": "Ingredientes",
+      "btnEdit": "Editar",
+      "btnDelete": "Desactivar",
+      "modalNewTitle": "Nuevo plato",
+      "modalEditTitle": "Editar plato",
+      "ingredientsModalTitle": "Ingredientes —",
+      "ingredientsModalHint": "Indicá la cantidad requerida por unidad. Dejá vacío para eliminar.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "uploadImage": "Clic para subir imagen",
+      "changeImage": "Cambiar imagen",
+      "uploading": "Subiendo...",
+      "removeImage": "Eliminar imagen",
+      "namePlaceholder": "Nombre",
+      "descPlaceholder": "Descripción",
+      "pricePlaceholder": "Precio",
+      "activeLabel": "Activo"
+    },
+    "ingredients": {
+      "title": "Ingredientes",
+      "new": "+ Nuevo ingrediente",
+      "colName": "Nombre",
+      "colStock": "Stock",
+      "btnEdit": "Editar",
+      "btnDelete": "Eliminar",
+      "modalNewTitle": "Nuevo ingrediente",
+      "modalEditTitle": "Editar ingrediente",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "namePlaceholder": "Nombre",
+      "stockPlaceholder": "Stock"
+    },
+    "orders": {
+      "title": "Todos los pedidos",
+      "colId": "ID",
+      "colStatus": "Estado",
+      "colItems": "Ítems",
+      "colExpires": "Vence",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar"
+    }
+  }
+}
